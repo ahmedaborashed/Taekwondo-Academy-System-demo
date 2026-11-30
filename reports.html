@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>صفحة التقارير</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px;
+      overflow-y: auto;
+      color: #333;
+      font-size: 18px;
+    }
+
+    .top-right {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 999;
+    }
+
+    .back-btn {
+      background: white;
+      color: #764ba2;
+      border: 2px solid #764ba2;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: #764ba2;
+      color: white;
+    }
+
+    .top-left {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 999;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        padding: 10px 15px;
+        border-radius: 8px;
+        text-align: center;
+        line-height: 1.6;
+        box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+
+    .middle-left { /* For Cap's info, put it bottom-left */
+      position: fixed;
+      left: 20px;
+      bottom: 20px; /* Changed from top: 50% to bottom: 20px */
+      transform: none; /* Remove transform if not needed */
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 15px 20px;
+      border-radius: 12px;
+      text-align: right;
+      line-height: 1.6;
+      z-index: 20;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .animated-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      filter: blur(20px);
+      animation: float 15s infinite linear;
+    }
+
+    .orb-1 { width: 250px; height: 250px; top: 10%; left: 5%; animation-duration: 20s; }
+    .orb-2 { width: 200px; height: 200px; top: 60%; left: 80%; animation-duration: 25s; }
+    .orb-3 { width: 150px; height: 150px; top: 30%; left: 50%; animation-duration: 15s; }
+    .orb-4 { width: 220px; height: 220px; top: 70%; left: 20%; animation-duration: 30s; }
+    .orb-5 { width: 170px; height: 170px; top: 20%; left: 70%; animation-duration: 18s; }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(70px, 70px) rotate(180deg); }
+      100% { transform: translate(0, 0) rotate(360deg); }
+    }
+
+    .container {
+      background: white;
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      text-align: right;
+      max-width: 1000px;
+      margin: auto;
+      position: relative;
+      z-index: 50;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2f3542;
+      font-size: 2.2em;
+      margin-bottom: 30px;
+    }
+
+    .report-section {
+      margin-bottom: 40px;
+      padding: 25px;
+      border: 1px solid #eee;
+      border-radius: 15px;
+      background-color: #f9f9f9;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      display: none; /* Hidden by default */
+    }
+
+    .report-section h3 {
+      color: #764ba2;
+      font-size: 1.6em;
+      margin-top: 0;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      font-size: 1.05em;
+      color: #555;
+    }
+
+    select, input[type="date"], input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1.05em;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      outline: none;
+    }
+
+    input[type="text"]:focus, input[type="date"]:focus, select:focus, input[type="number"]:focus {
+      border-color: #764ba2;
+      box-shadow: 0 0 8px rgba(118, 75, 162, 0.3);
+    }
+
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 20px;
+      align-items: flex-end;
+    }
+
+    .input-group > div {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .input-group label {
+      margin-bottom: 5px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .radio-group label {
+      margin-bottom: 0;
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    .radio-group input[type="radio"] {
+      width: auto;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    button {
+      padding: 12px 30px;
+      background-color: #764ba2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1em;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      display: block;
+      margin: 25px auto 0 auto; /* Center button */
+    }
+
+    button:hover {
+      background-color: #5a3d84;
+      transform: translateY(-2px);
+    }
+
+    .report-output {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      min-height: 150px; /* Ensure visibility even if empty */
+      overflow-x: auto;
+      text-align: right;
+    }
+
+    .report-output table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .report-output th, .report-output td {
+      border: 1px solid #eee;
+      padding: 12px;
+      text-align: right;
+      font-size: 0.95em;
+    }
+
+    .report-output th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+
+    /* Adjust for smaller screens */
+    @media (max-width: 768px) {
+      body {
+        padding: 20px;
+      }
+      .container {
+        padding: 30px;
+      }
+      .input-group > div {
+        min-width: 100%;
+      }
+      .radio-group {
+        flex-direction: column;
+        align-items: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+    <div class="top-right">
+        <button class="back-btn">الرجوع</button>
+    </div>
+
+    <div class="top-left" id="datetime"></div>
+
+    <div class="middle-left">تحت إشراف<br>إدارة الأكاديمية</div>
+
+    <div class="animated-background">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+        <div class="floating-orb orb-4"></div>
+        <div class="floating-orb orb-5"></div>
+    </div>
+
+    <div class="container">
+        <h2>صفحة التقارير</h2>
+
+        <div class="input-group" style="margin-bottom: 30px;">
+            <div style="flex-grow: 1;">
+                <label for="report_type_selector">اختر نوع التقرير:</label>
+                <select id="report_type_selector">
+                    <option value="">-- اختر نوع التقرير --</option>
+                    <option value="attendance_report">تقرير الحضور والغياب</option>
+                    <option value="finance_report">تقرير المصروفات والإيرادات</option>
+                    <option value="evaluation_report">تقرير المستوى الشهري</option>
+                    <option value="student_expenses_report">تقرير مدفوعات اللاعبين</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="attendance_report_section" class="report-section">
+            <h3>تقرير الحضور والغياب</h3>
+            <div class="input-group">
+                <div>
+                    <label for="attendance_report_type">نوع التقرير:</label>
+                    <select id="attendance_report_type">
+                        <option value="both">حضور وغياب (الاثنين)</option>
+                        <option value="present">حضور فقط</option>
+                        <option value="absent">غياب فقط</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="attendance_target_type">تحديد التقرير حسب:</label>
+                    <select id="attendance_target_type">
+                        <option value="all_groups">كل المجموعات</option>
+                        <option value="single_group">مجموعة واحدة</option>
+                        <option value="single_student">لاعب واحد</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group">
+                <div id="attendance_group_select_div" style="display: none;">
+                    <label for="attendance_group_select">اختر المجموعة:</label>
+                    <select id="attendance_group_select">
+                        <option value="">-- اختر مجموعة --</option>
+                    </select>
+                </div>
+                <div id="attendance_student_search_div" style="display: none;">
+                    <label for="attendance_student_search_input">ابحث عن اللاعب:</label>
+                    <input type="text" id="attendance_student_search_input" placeholder="اكتب اسم اللاعب للبحث..." list="attendance_student_suggestions" autocomplete="off">
+                    <datalist id="attendance_student_suggestions"></datalist>
+                </div>
+            </div>
+            <div class="input-group">
+                <div>
+                    <label for="attendance_start_date">من تاريخ:</label>
+                    <input type="date" id="attendance_start_date">
+                </div>
+                <div>
+                    <label for="attendance_end_date">إلى تاريخ:</label>
+                    <input type="date" id="attendance_end_date">
+                </div>
+            </div>
+            <button>توليد تقرير الحضور والغياب</button>
+            <div class="report-output" id="attendance_report_output">
+                </div>
+        </div>
+
+        <div id="finance_report_section" class="report-section">
+            <h3>تقرير المصروفات والإيرادات</h3>
+            <div class="input-group">
+                <div>
+                    <label for="finance_start_date">من تاريخ:</label>
+                    <input type="date" id="finance_start_date">
+                </div>
+                <div>
+                    <label for="finance_end_date">إلى تاريخ:</label>
+                    <input type="date" id="finance_end_date">
+                </div>
+            </div>
+            <button>توليد تقرير المصروفات والإيرادات</button>
+            <div class="report-output" id="finance_report_output">
+                </div>
+        </div>
+
+        <div id="evaluation_report_section" class="report-section">
+            <h3>تقرير المستوى الشهري</h3>
+            <div class="input-group">
+                <div>
+                    <label for="evaluation_target_type">تحديد التقرير حسب:</label>
+                    <select id="evaluation_target_type">
+                        <option value="all_students">كل اللاعبين</option>
+                        <option value="single_group">مجموعة واحدة</option>
+                        <option value="single_student">لاعب واحد</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="evaluation_month">الشهر:</label>
+                    <select id="evaluation_month">
+                        <option value="">-- اختر شهر --</option>
+                        <option value="January">يناير</option>
+                        <option value="February">فبراير</option>
+                        <option value="March">مارس</option>
+                        <option value="April">أبريل</option>
+                        <option value="May">مايو</option>
+                        <option value="June">يونيو</option>
+                        <option value="July">يوليو</option>
+                        <option value="August">أغسطس</option>
+                        <option value="September">سبتمبر</option>
+                        <option value="October">أكتوبر</option>
+                        <option value="November">نوفمبر</option>
+                        <option value="December">ديسمبر</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="evaluation_year">السنة:</label>
+                    <input type="number" id="evaluation_year" min="2020" max="2100" value="2024">
+                </div>
+            </div>
+            <div class="input-group">
+                <div id="evaluation_group_select_div" style="display: none;">
+                    <label for="evaluation_group_select">اختر المجموعة:</label>
+                    <select id="evaluation_group_select">
+                        <option value="">-- اختر مجموعة --</option>
+                    </select>
+                </div>
+                <div id="evaluation_student_search_div" style="display: none;">
+                    <label for="evaluation_student_search_input">ابحث عن اللاعب:</label>
+                    <input type="text" id="evaluation_student_search_input" placeholder="اكتب اسم اللاعب للبحث..." list="evaluation_student_suggestions" autocomplete="off">
+                    <datalist id="evaluation_student_suggestions"></datalist>
+                </div>
+            </div>
+            <button>توليد تقرير المستوى الشهري</button>
+            <div class="report-output" id="evaluation_report_output">
+                </div>
+        </div>
+
+        <div id="student_expenses_report_section" class="report-section">
+            <h3>تقرير مدفوعات اللاعبين</h3>
+            <div class="input-group">
+                <div>
+                    <label for="student_expenses_target_type">تحديد التقرير حسب:</label>
+                    <select id="student_expenses_target_type">
+                        <option value="all_groups">كل المجموعات</option>
+                        <option value="single_group">مجموعة واحدة</option>
+                        <option value="single_student">لاعب واحد</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group">
+                <div id="student_expenses_group_select_div" style="display: none;">
+                    <label for="student_expenses_group_select">اختر المجموعة:</label>
+                    <select id="student_expenses_group_select">
+                        <option value="">-- اختر مجموعة --</option>
+                    </select>
+                </div>
+                <div id="student_expenses_student_search_div" style="display: none;">
+                    <label for="student_expenses_student_search_input">ابحث عن اللاعب:</label>
+                    <input type="text" id="student_expenses_student_search_input" placeholder="اكتب اسم اللاعب للبحث..." list="student_expenses_student_suggestions" autocomplete="off">
+                    <datalist id="student_expenses_student_suggestions"></datalist>
+                </div>
+            </div>
+            <div class="input-group">
+                <div>
+                    <label for="student_expenses_start_date">من تاريخ:</label>
+                    <input type="date" id="student_expenses_start_date">
+                </div>
+                <div>
+                    <label for="student_expenses_end_date">إلى تاريخ:</label>
+                    <input type="date" id="student_expenses_end_date">
+                </div>
+            </div>
+            <button>توليد تقرير مدفوعات اللاعبين</button>
+            <div class="report-output" id="student_expenses_report_output">
+                </div>
+        </div>
+
+    </div>
+
+    
+    
+<div style="height:64px"></div><div style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:rgba(9,12,20,.94);display:flex;align-items:center;gap:4px;padding:8px 12px;overflow-x:auto;font:12.5px/1.2 Arial,sans-serif;box-shadow:0 -6px 20px rgba(0,0,0,.25)"><span style="color:#94a3b8;padding:0 10px 0 4px;white-space:nowrap">ديمو · تصميم فقط</span><a href="index.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الرئيسية</a><a href="add_student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">إضافة لاعب</a><a href="student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">صفحة اللاعب</a><a href="edit_student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تعديل لاعب</a><a href="attendance.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تسجيل الغياب</a><a href="evaluation.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المستوى الشهري</a><a href="belt_tests.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">اختبارات الحزام</a><a href="championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">البطولات</a><a href="add_Championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">إضافة بطولة</a><a href="edit_Championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تعديل بطولة</a><a href="details.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">التفاصيل</a><a href="finance.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المصروفات</a><a href="payments_dashboard.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المدفوعات</a><a href="reports.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">التقارير</a><a href="groups.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المجموعات</a><a href="staff.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الإدارة</a><a href="archive.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الأرشيف</a><a href="login.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تسجيل الدخول</a></div>
+</body>
+</html>
