@@ -124,7 +124,7 @@
     <div>تحت اشراف<br>إدارة الأكاديمية<br></div>
   </div>
 
-  <div class="form-container">
+  <div class="form-container"><div role="note" aria-label="Demo only" style="display:block;margin:12px auto;padding:8px 12px;max-width:100%;border-radius:8px;background:rgba(9,12,20,.88);color:#fff;text-align:center;font:600 14px/1.4 Arial,sans-serif">Demo only · design preview</div>
     <h2>إضافة لاعب جديد</h2>
 
     
@@ -137,45 +137,45 @@
       
     
 
-    <form action="/submit_student" method="post" enctype="multipart/form-data">
+    <form enctype="multipart/form-data" inert aria-disabled="true">
       <label>الاسم:</label>
-      <input type="text" name="name" required>
+      <input type="text" name="name" required disabled>
 
       <label>الجنس:</label>
-      <select name="gender" required>
+      <select name="gender" required disabled>
         <option value="ذكر">ذكر</option>
         <option value="أنثى">أنثى</option>
       </select>
 
       <label>تاريخ الميلاد:</label>
-      <input type="date" name="birth_date" required>
+      <input type="date" name="birth_date" required disabled>
 
       <label>مكان السكن:</label>
-      <input type="text" name="address" required>
+      <input type="text" name="address" required disabled>
 
       <label>الطول:</label>
-      <input type="number" name="height_cm" required step="0.01">
+      <input type="number" name="height_cm" required step="0.01" disabled>
 
       <label>الوزن:</label>
-      <input type="number" name="weight_kg" required step="0.01">
+      <input type="number" name="weight_kg" required step="0.01" disabled>
 
       <label>هاتف ولي الأمر:</label>
-      <input type="text" name="parent_phone" required>
+      <input type="text" name="parent_phone" required disabled>
 
       <label>رقم هاتف ثانوي:</label>
-      <input type="text" name="secondary_phone">
+      <input type="text" name="secondary_phone" disabled>
 
       <label>هل يعاني من مشاكل صحية؟</label>
-      <textarea name="health_issue_desc"></textarea>
+      <textarea name="health_issue_desc" disabled></textarea>
 
       <label>صورة شخصية:</label>
-      <input type="file" name="photo_path">
+      <input type="file" name="photo_path" disabled>
 
       <label>اسم ولي الأمر:</label>
-      <input type="text" name="parent_name" required>
+      <input type="text" name="parent_name" required disabled>
 
       <label>القرابة:</label>
-      <select name="relation" required>
+      <select name="relation" required disabled>
         <option>أب</option>
         <option>أم</option>
         <option>أخ - أخت</option>
@@ -183,25 +183,25 @@
       </select>
 
       <label>طبيعة عمل ولي الأمر:</label>
-      <input type="text" name="parent_job" required>
+      <input type="text" name="parent_job" required disabled>
 
       <label>هل لديه أخ/أخت في المركز؟</label>
-      <select name="has_sibling">
+      <select name="has_sibling" disabled>
         <option value="1">نعم</option>
         <option value="0">لا</option>
       </select>
 
       <label>معدل الطالب الدراسي:</label>
-      <input type="text" name="school_score">
+      <input type="text" name="school_score" disabled>
 
       <label>اسم المدرسة:</label>
-      <input type="text" name="school_name">
+      <input type="text" name="school_name" disabled>
 
       <label>تاريخ الاشتراك:</label>
-      <input type="date" name="subscription_date" id="subscriptionDate" required>
+      <input type="date" name="subscription_date" id="subscriptionDate" required disabled>
 
       <label>حزام اللاعب:</label>
-      <select name="player_belt">
+      <select name="player_belt" disabled>
         <option value="أبيض">أبيض</option>
         <option value="أبيض بحافة صفراء">أبيض بحافة صفراء</option>
         <option value="أصفر">أصفر</option>
@@ -224,7 +224,7 @@
       </select>
 
       <label>موعد التمرين:</label>
-      <select name="training_days" id="training_days">
+      <select name="training_days" id="training_days" disabled>
         <option value="">اختر المجموعة/موعد التمرين</option>
         
           <option value="—">—</option>
@@ -232,12 +232,12 @@
       </select>
 
       <label>هل ترغب بالاشتراك بالمواصلات؟</label>
-      <select name="uses_transport">
+      <select name="uses_transport" disabled>
         <option value="1">نعم</option>
         <option value="0">لا</option>
       </select>
 
-      <button class="submit-btn" type="submit">حفظ الطالب</button>
+      <button class="submit-btn" type="button" disabled aria-disabled="true">Demo only</button>
     </form>
   </div>
 
