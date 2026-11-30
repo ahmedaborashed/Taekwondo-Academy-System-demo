@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لوحة المدفوعات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  <style>
+    /* الأنماط الأساسية للجسم والخلفية المتحركة */
+    body {
+      font-family: 'Tajawal', sans-serif;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .animated-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      animation: float 10s infinite ease-in-out;
+      filter: blur(10px);
+    }
+
+    .floating-orb:nth-child(1) {
+      width: 100px;
+      height: 100px;
+      top: 10%;
+      left: 15%;
+      animation-duration: 12s;
+    }
+
+    .floating-orb:nth-child(2) {
+      width: 150px;
+      height: 150px;
+      bottom: 20%;
+      right: 10%;
+      animation-duration: 15s;
+      animation-delay: 1s;
+    }
+
+    .floating-orb:nth-child(3) {
+      width: 80px;
+      height: 80px;
+      top: 40%;
+      right: 20%;
+      animation-duration: 10s;
+      animation-delay: 2s;
+    }
+
+    .floating-orb:nth-child(4) {
+      width: 120px;
+      height: 120px;
+      bottom: 5%;
+      left: 30%;
+      animation-duration: 13s;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+      }
+      25% {
+        transform: translateY(-20px) translateX(20px) rotate(10deg);
+      }
+      50% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+      }
+      75% {
+        transform: translateY(20px) translateX(-20px) rotate(-10deg);
+      }
+    }
+
+    /* الأنماط الخاصة بشريط المهام العلوي الجديد */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      /* تم إزالة background-color و box-shadow من هنا ليتم تطبيقها على العناصر الداخلية */
+      z-index: 999;
+      box-sizing: border-box; /* لضمان عدم تجاوز العرض 100% مع البادينغ */
+    }
+
+    .top-bar-item {
+      background-color: rgba(0, 0, 0, 0.3); /* خلفية داكنة شبه شفافة */
+      padding: 8px 12px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      font-size: 14px;
+      color: white; /* لون النص أبيض */
+      text-align: center;
+      direction: rtl;
+      white-space: nowrap;
+    }
+
+    .back-btn {
+      background: rgba(0, 0, 0, 0.3); /* خلفية داكنة شبه شفافة */
+      color: white; /* لون النص أبيض */
+      border: none; /* إزالة الحدود */
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(0, 0, 0, 0.5); /* لون أغمق عند التحويم */
+      color: white;
+    }
+
+    /* الأنماط الرئيسية للحاوية الوسطى */
+    .main-box {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      max-width: 900px;
+      width: 90%;
+      box-sizing: border-box;
+      text-align: center;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 25px; /* المسافة بين الأقسام */
+      overflow-y: auto; /* تمكين التمرير للمحتوى داخل الصندوق الرئيسي */
+      max-height: 90vh; /* تحديد الارتفاع لمنع تجاوز الصندوق الرئيسي نفسه */
+      margin-top: 80px; /* لإفساح المجال لشريط المهام العلوي */
+    }
+
+    .main-box h1 {
+      color: #764ba2;
+      margin-bottom: 25px;
+      font-size: 2.2em;
+    }
+
+    /* الأنماط العامة للأقسام */
+    .add-payment-section, .payments-list-section, .all-players-section {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+      text-align: right; /* محاذاة النص لليمين للغة العربية */
+      direction: rtl; /* ضمان تخطيط RTL للعناصر الداخلية */
+    }
+    .add-payment-section:last-child, .payments-list-section:last-child, .all-players-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .main-box h3 {
+      color: #667eea;
+      margin-bottom: 20px;
+      font-size: 1.6em;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: bold;
+      text-align: right;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: calc(100% - 22px);
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 16px;
+      font-family: 'Tajawal', sans-serif;
+      text-align: right;
+    }
+    input[type="number"] {
+        -moz-appearance: textfield; /* لإزالة أسهم الزيادة/النقصان في فايرفوكس */
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    button {
+      background-color: #667eea;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #5a6cd9;
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background-color: #f44336;
+      margin-left: 10px;
+    }
+    .btn-secondary:hover {
+      background-color: #d32f2f;
+    }
+
+    .btn-whatsapp {
+        background-color: #25D366;
+        margin-right: 10px;
+    }
+    .btn-whatsapp:hover {
+        background-color: #1DA851;
+    }
+
+
+    /* أنماط الجداول */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden; /* يضمن تطبيق الزوايا المستديرة على المحتوى */
+    }
+
+    th, td {
+      border: 1px solid #eee;
+      padding: 12px;
+      text-align: right;
+      font-size: 15px;
+    }
+
+    th {
+      background-color: #eef2f7;
+      color: #444;
+      font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    .no-data-message {
+      text-align: center;
+      color: #888;
+      margin-top: 20px;
+      font-size: 1.1em;
+    }
+
+    /* أنماط خاصة بجدول كل اللاعبين */
+    #all_players_table_container {
+        max-height: 400px; /* ضبط الارتفاع حسب الحاجة */
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        background-color: white;
+    }
+
+    #all_players_table th, #all_players_table td {
+        padding: 10px;
+        border: 1px solid #eee;
+        text-align: right;
+        font-size: 0.95em;
+    }
+
+    #all_players_table th {
+        background-color: #eef2f7;
+        position: sticky; /* لجعل رؤوس الجدول ثابتة عند التمرير */
+        top: 0;
+        z-index: 2; /* التأكد من بقاء الرأس فوق المحتوى */
+    }
+
+    /* أنماط التصفية حسب الشهر والسنة */
+    .filter-date-range {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+        align-items: center;
+        justify-content: flex-end; /* محاذاة لليمين */
+    }
+
+    .filter-date-range label {
+        white-space: nowrap;
+        font-weight: bold;
+        color: #555;
+        margin-bottom: 0; /* إزالة الهامش السفلي ليتناسب مع العناصر الأخرى */
+    }
+
+    .filter-date-range input[type="date"],
+    .filter-date-range select {
+        flex-grow: 1;
+        max-width: 180px; /* ضبط العرض حسب الحاجة */
+        margin-bottom: 0; /* إزالة الهامش السفلي */
+    }
+
+    /* الاستجابة لتصاميم الشاشات الصغيرة */
+    @media (max-width: 768px) {
+      .main-box {
+        width: 95%;
+        padding: 20px;
+        margin-top: 100px; /* زيادة الهامش العلوي للشاشات الصغيرة */
+      }
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px;
+      }
+      .top-bar-item {
+        margin-bottom: 5px;
+        width: 100%;
+      }
+      .top-bar-item:last-child {
+        margin-bottom: 0;
+      }
+      body {
+        height: auto;
+        padding: 20px 0;
+        overflow-y: auto;
+      }
+      .add-payment-section, .payments-list-section, .all-players-section {
+          padding: 15px;
+      }
+      table {
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+      }
+      .filter-date-range {
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="animated-background">
+    <div class="floating-orb"></div>
+    <div class="floating-orb"></div>
+    <div class="floating-orb"></div>
+    <div class="floating-orb"></div>
+  </div>
+
+  <!-- شريط المهام العلوي الجديد -->
+  <div class="top-bar">
+        <button class="back-btn">الرجوع</button>
+    <div class="top-bar-item" id="datetime"></div>
+    <div class="top-bar-item">
+      تحت إشراف<br>إدارة الأكاديمية<br>
+    </div>
+  </div>
+
+  <div class="main-box">
+    <h1>لوحة تحكم المدفوعات</h1>
+
+    <div style="text-align: center; margin-bottom: 20px;">
+        <button>إضافة دفعة جديدة</button>
+        <button class="btn-whatsapp">إرسال واتساب</button>
+    </div>
+
+    <div class="add-payment-section" id="add_payment_section" style="display: none;">
+      <h3>إضافة دفعة جديدة</h3>
+      <label for="player_name_input">اسم اللاعب:</label>
+      <input type="text" id="player_name_input" placeholder="اسم اللاعب" list="players_list">
+      <datalist id="players_list"></datalist>
+
+      <label for="group_input">المجموعة:</label>
+      <select id="group_input">
+        <option value="">-- اختر المجموعة --</option>
+      </select>
+
+      <label for="amount_input">المبلغ:</label>
+      <input type="number" id="amount_input" placeholder="المبلغ">
+
+      <label for="payment_date_input">تاريخ الدفع:</label>
+      <input type="date" id="payment_date_input">
+
+      <label for="payment_type_input">نوع الدفعة:</label>
+      <select id="payment_type_input">
+        <option value="تمرين">تمرين</option>
+        <option value="باص">باص</option>
+        <option value="الاثنين">الاثنين</option>
+      </select>
+
+      <label for="duration_months_input">المدة (أشهر):</label>
+      <select id="duration_months_input">
+        <option value="">-- اختر المدة --</option>
+        <option value="1">1 شهر</option>
+        <option value="3">3 أشهر</option>
+        <option value="6">6 أشهر</option>
+        <option value="12">12 شهر</option>
+      </select>
+
+      <label for="payment_method_input">طريقة الدفع:</label>
+      <select id="payment_method_input">
+        <option value="">-- اختر طريقة الدفع --</option>
+        <option value="كاش">كاش</option>
+        <option value="فيزا">فيزا</option>
+        <option value="تحويل بنكي">تحويل بنكي</option>
+      </select>
+
+      <button>حفظ الدفعة</button>
+      <button class="btn-secondary">إلغاء</button>
+    </div>
+
+    <div class="payments-list-section">
+      <h3>سجل المدفوعات</h3>
+      <p id="no_payments_message" class="no-data-message" style="display: none;">لا توجد مدفوعات لعرضها.</p>
+      <table id="payments_table">
+        <thead>
+          <tr>
+            <th>اسم اللاعب</th>
+            <th>نوع الدفعة</th>
+            <th>تاريخ الدفع</th>
+            <th>المبلغ</th>
+            <th>المدة (أشهر)</th>
+            <th>تاريخ الانتهاء</th>
+          </tr>
+        </thead>
+        <tbody>
+          </tbody>
+      </table>
+    </div>
+              <tbody>
+                  </tbody>
+          </table>
+      </div>
+    </div>
+
+  </div>
+
+
+
+<div style="height:64px"></div><div style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:rgba(9,12,20,.94);display:flex;align-items:center;gap:4px;padding:8px 12px;overflow-x:auto;font:12.5px/1.2 Arial,sans-serif;box-shadow:0 -6px 20px rgba(0,0,0,.25)"><span style="color:#94a3b8;padding:0 10px 0 4px;white-space:nowrap">ديمو · تصميم فقط</span><a href="index.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الرئيسية</a><a href="add_student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">إضافة لاعب</a><a href="student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">صفحة اللاعب</a><a href="edit_student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تعديل لاعب</a><a href="attendance.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تسجيل الغياب</a><a href="evaluation.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المستوى الشهري</a><a href="belt_tests.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">اختبارات الحزام</a><a href="championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">البطولات</a><a href="add_Championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">إضافة بطولة</a><a href="edit_Championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تعديل بطولة</a><a href="details.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">التفاصيل</a><a href="finance.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المصروفات</a><a href="payments_dashboard.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المدفوعات</a><a href="reports.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">التقارير</a><a href="groups.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المجموعات</a><a href="staff.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الإدارة</a><a href="archive.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الأرشيف</a><a href="login.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تسجيل الدخول</a></div>
+</body>
+</html>
