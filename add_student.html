@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>إضافة لاعب</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .back-btn {
+      background: white;
+      color: #764ba2;
+      border: 2px solid #764ba2;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: #764ba2;
+      color: white;
+    }
+
+    .form-container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 40px;
+      direction: rtl;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      color: #2f3542;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      margin-top: 5px;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    input[type="file"] {
+      padding: 5px;
+    }
+
+    .submit-btn {
+      margin-top: 30px;
+      width: 100%;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    .message-box {
+      margin-bottom: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      text-align: center;
+      color: white;
+    }
+
+    .message-success {
+      background-color: green;
+    }
+
+    .message-error {
+      background-color: crimson;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar">
+    <button class="back-btn">الرجوع</button>
+    <div id="datetime">التاريخ والوقت</div>
+    <div>تحت اشراف<br>إدارة الأكاديمية<br></div>
+  </div>
+
+  <div class="form-container">
+    <h2>إضافة لاعب جديد</h2>
+
+    
+      
+        
+          <div class="message-box —">
+            —
+          </div>
+        
+      
+    
+
+    <form action="/submit_student" method="post" enctype="multipart/form-data">
+      <label>الاسم:</label>
+      <input type="text" name="name" required>
+
+      <label>الجنس:</label>
+      <select name="gender" required>
+        <option value="ذكر">ذكر</option>
+        <option value="أنثى">أنثى</option>
+      </select>
+
+      <label>تاريخ الميلاد:</label>
+      <input type="date" name="birth_date" required>
+
+      <label>مكان السكن:</label>
+      <input type="text" name="address" required>
+
+      <label>الطول:</label>
+      <input type="number" name="height_cm" required step="0.01">
+
+      <label>الوزن:</label>
+      <input type="number" name="weight_kg" required step="0.01">
+
+      <label>هاتف ولي الأمر:</label>
+      <input type="text" name="parent_phone" required>
+
+      <label>رقم هاتف ثانوي:</label>
+      <input type="text" name="secondary_phone">
+
+      <label>هل يعاني من مشاكل صحية؟</label>
+      <textarea name="health_issue_desc"></textarea>
+
+      <label>صورة شخصية:</label>
+      <input type="file" name="photo_path">
+
+      <label>اسم ولي الأمر:</label>
+      <input type="text" name="parent_name" required>
+
+      <label>القرابة:</label>
+      <select name="relation" required>
+        <option>أب</option>
+        <option>أم</option>
+        <option>أخ - أخت</option>
+        <option>غير ذلك</option>
+      </select>
+
+      <label>طبيعة عمل ولي الأمر:</label>
+      <input type="text" name="parent_job" required>
+
+      <label>هل لديه أخ/أخت في المركز؟</label>
+      <select name="has_sibling">
+        <option value="1">نعم</option>
+        <option value="0">لا</option>
+      </select>
+
+      <label>معدل الطالب الدراسي:</label>
+      <input type="text" name="school_score">
+
+      <label>اسم المدرسة:</label>
+      <input type="text" name="school_name">
+
+      <label>تاريخ الاشتراك:</label>
+      <input type="date" name="subscription_date" id="subscriptionDate" required>
+
+      <label>حزام اللاعب:</label>
+      <select name="player_belt">
+        <option value="أبيض">أبيض</option>
+        <option value="أبيض بحافة صفراء">أبيض بحافة صفراء</option>
+        <option value="أصفر">أصفر</option>
+        <option value="أصفر بحافة خضراء">أصفر بحافة خضراء</option>
+        <option value="أخضر">أخضر</option>
+        <option value="أخضر بحافة زرقاء">أخضر بحافة زرقاء</option>
+        <option value="أزرق">أزرق</option>
+        <option value="أزرق بحافة حمراء">أزرق بحافة حمراء</option>
+        <option value="أحمر">أحمر</option>
+        <option value="أحمر بحافة سوداء">أحمر بحافة سوداء</option>
+        <option value="أسود (1 دان)">أسود (1 دان)</option>
+        <option value="أسود (2 دان)">أسود (2 دان)</option>
+        <option value="أسود (3 دان)">أسود (3 دان)</option>
+        <option value="أسود (4 دان)">أسود (4 دان)</option>
+        <option value="أسود (5 دان)">أسود (5 دان)</option>
+        <option value="أسود (6 دان)">أسود (6 دان)</option>
+        <option value="أسود (7 دان)">أسود (7 دان)</option>
+        <option value="أسود (8 دان)">أسود (8 دان)</option>
+        <option value="أسود (9 دان)">أسود (9 دان)</option>
+      </select>
+
+      <label>موعد التمرين:</label>
+      <select name="training_days" id="training_days">
+        <option value="">اختر المجموعة/موعد التمرين</option>
+        
+          <option value="—">—</option>
+        
+      </select>
+
+      <label>هل ترغب بالاشتراك بالمواصلات؟</label>
+      <select name="uses_transport">
+        <option value="1">نعم</option>
+        <option value="0">لا</option>
+      </select>
+
+      <button class="submit-btn" type="submit">حفظ الطالب</button>
+    </form>
+  </div>
+
+  
+
+<div style="height:64px"></div><div style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:rgba(9,12,20,.94);display:flex;align-items:center;gap:4px;padding:8px 12px;overflow-x:auto;font:12.5px/1.2 Arial,sans-serif;box-shadow:0 -6px 20px rgba(0,0,0,.25)"><span style="color:#94a3b8;padding:0 10px 0 4px;white-space:nowrap">ديمو · تصميم فقط</span><a href="index.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الرئيسية</a><a href="add_student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">إضافة لاعب</a><a href="student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">صفحة اللاعب</a><a href="edit_student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تعديل لاعب</a><a href="attendance.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تسجيل الغياب</a><a href="evaluation.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المستوى الشهري</a><a href="belt_tests.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">اختبارات الحزام</a><a href="championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">البطولات</a><a href="add_Championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">إضافة بطولة</a><a href="edit_Championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تعديل بطولة</a><a href="details.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">التفاصيل</a><a href="finance.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المصروفات</a><a href="payments_dashboard.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المدفوعات</a><a href="reports.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">التقارير</a><a href="groups.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المجموعات</a><a href="staff.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الإدارة</a><a href="archive.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الأرشيف</a><a href="login.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تسجيل الدخول</a></div>
+</body>
+</html>
