@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل الدخول</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .system-banner {
+      width: 100%;
+      height: 50px;
+      background-color: #f3e5f5; /* خلفية بنفسجية فاتحة */
+      border-bottom: 3px solid #6a1b9a;
+      color: #4a148c;
+      font-weight: bold;
+      font-size: 16px;
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+      display: flex;
+      justify-content: center; /* محاذاة أفقية: في المنتصف */
+      align-items: center;     /* محاذاة رأسية: في المنتصف */
+    }
+
+    .content {
+      margin-top: 60px; /* لإزاحة محتوى الصفحة أسفل البانر */
+      padding: 20px;
+    }
+
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --error-color: #ff4757;
+      --success-color: #2ed573;
+      --text-gray: #57606f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: url('static/bg_login.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .box {
+      position: relative;
+      width: 120px;
+      height: 60px;
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: width 0.6s ease, height 0.6s ease;
+    }
+
+    .box:hover {
+      width: 450px;
+      height: 430px;
+    }
+
+    .box::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 15px 50px #000);
+      border: 20px solid transparent;
+      animation: rotating 4s linear infinite;
+      animation-delay: -1s;
+      background: conic-gradient(from 0deg, #667eea, #764ba2, #667eea);
+      z-index: -2;
+    }
+
+    .box::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      border: 8px solid #25252b;
+      z-index: -1;
+    }
+
+    @keyframes rotating {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .login-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2f3542;
+      transition: all 0.3s ease;
+    }
+
+    .box:hover .login-title {
+      transform: translateY(-100px);
+      opacity: 0;
+    }
+
+    .form-content {
+      position: absolute;
+      top: 80px;
+      width: 80%;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.5s ease;
+      z-index: 2;
+    }
+
+    .box:hover .form-content {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+      text-align: right;
+    }
+
+    .input-group i {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-gray);
+      font-size: 18px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 45px 12px 12px;
+      border: 2px solid #dfe4ea;
+      border-radius: 10px;
+      font-size: 16px;
+      text-align: right;
+    }
+
+    input:focus {
+      border-color: var(--primary-color);
+      outline: none;
+    }
+
+    button {
+      background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      width: 100%;
+    }
+
+    .forgot-password {
+      text-align: right;
+      margin-bottom: 15px;
+    }
+
+    .forgot-password a {
+      background-color: #007BFF;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .forgot-password a:hover {
+      background-color: #0056b3;
+    }
+
+    .message {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+      text-align: right;
+    }
+
+    .error {
+      background-color: rgba(255, 71, 87, 0.1);
+      color: var(--error-color);
+      border-right: 4px solid var(--error-color);
+    }
+
+    .success {
+      background-color: rgba(46, 213, 115, 0.1);
+      color: var(--success-color);
+      border-right: 4px solid var(--success-color);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      right: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+      background-color: #007BFF;
+      margin: 15% auto;
+      padding: 20px 30px;
+      border-radius: 10px;
+      width: fit-content;
+      color: white;
+      text-align: center;
+      font-size: 18px;
+      position: relative;
+    }
+
+    .modal-content .close {
+      position: absolute;
+      left: 10px;
+      top: 5px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+    }
+
+    .modal-content .close:hover {
+      color: #ccc;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <div class="login-title">Login</div>
+    <div class="form-content">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="username" placeholder="اسم المستخدم">
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password" placeholder="كلمة المرور">
+      </div>
+
+      <div class="forgot-password">
+        <a>هل نسيت كلمة المرور؟</a>
+      </div>
+
+      <button>تسجيل الدخول</button>
+      <div class="message" id="msg"></div>
+    </div>
+  </div>
+
+  <div id="forgotModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <p>برجاء التواصل مع كابتن محمد</p>
+    </div>
+  </div>
+
+  
+  <div class="system-banner">
+    System Created by ENG_Ahmed. phone: +201020084862
+  </div>
+<div style="height:64px"></div><div style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:rgba(9,12,20,.94);display:flex;align-items:center;gap:4px;padding:8px 12px;overflow-x:auto;font:12.5px/1.2 Arial,sans-serif;box-shadow:0 -6px 20px rgba(0,0,0,.25)"><span style="color:#94a3b8;padding:0 10px 0 4px;white-space:nowrap">ديمو · تصميم فقط</span><a href="index.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الرئيسية</a><a href="add_student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">إضافة لاعب</a><a href="student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">صفحة اللاعب</a><a href="edit_student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تعديل لاعب</a><a href="attendance.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تسجيل الغياب</a><a href="evaluation.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المستوى الشهري</a><a href="belt_tests.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">اختبارات الحزام</a><a href="championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">البطولات</a><a href="add_Championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">إضافة بطولة</a><a href="edit_Championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تعديل بطولة</a><a href="details.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">التفاصيل</a><a href="finance.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المصروفات</a><a href="payments_dashboard.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المدفوعات</a><a href="reports.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">التقارير</a><a href="groups.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المجموعات</a><a href="staff.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الإدارة</a><a href="archive.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الأرشيف</a><a href="login.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تسجيل الدخول</a></div>
+</body>
+</html>
