@@ -239,20 +239,20 @@ body {
 
 
 
-  <form method="POST">
-    <input type="text" name="name" placeholder="اسم البطولة" required><br>
-    <input type="date" name="date" required><br>
+  <div role="note" aria-label="Demo only" style="display:block;margin:12px auto;padding:8px 12px;max-width:100%;border-radius:8px;background:rgba(9,12,20,.88);color:#fff;text-align:center;font:600 14px/1.4 Arial,sans-serif">Demo only · design preview</div><form inert aria-disabled="true">
+    <input type="text" name="name" placeholder="اسم البطولة" required disabled><br>
+    <input type="date" name="date" required disabled><br>
 
     <hr>
-    <input type="text" id="player_name" placeholder="اسم اللاعب" list="player_names_datalist">
+    <input type="text" id="player_name" placeholder="اسم اللاعب" list="player_names_datalist" disabled>
     <datalist id="player_names_datalist"></datalist>
-    <button type="button">➕ إضافة لاعب</button>
+    <button type="button" type="button" disabled aria-disabled="true">➕ إضافة لاعب</button>
     <div id="player_error_message" class="error-message"></div>
 
     <div class="player-list" id="players_list"></div>
 
     <hr>
-    <button type="submit">💾 حفظ البطولة</button>
+    <button type="button" disabled aria-disabled="true">Demo only</button>
   </form>
   
 
