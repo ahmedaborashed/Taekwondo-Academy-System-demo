@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>بيانات اللاعبين</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden; /* لمنع ظهور شريط التمرير عند تأثيرات الخلفية */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .animated-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden; /* لمنع تجاوز الأجرام المتطايرة للخلفية */
+    }
+
+    .floating-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      filter: blur(20px);
+      animation: float 20s infinite linear;
+    }
+
+    .orb-1 { width: 250px; height: 250px; top: 10%; left: 5%; animation-duration: 25s; }
+    .orb-2 { width: 200px; height: 200px; top: 60%; left: 80%; animation-duration: 30s; }
+    .orb-3 { width: 150px; height: 150px; top: 30%; left: 50%; animation-duration: 20s; }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(50px, 50px) rotate(180deg); }
+      100% { transform: translate(0, 0) rotate(360deg); }
+    }
+
+    .wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 120px;
+      background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="rgba(255,255,255,0.1)" /></svg>');
+      background-repeat: repeat-x;
+      animation: wave 12s linear infinite;
+      opacity: 0.4;
+    }
+    @keyframes wave {
+        0% { background-position-x: 0; }
+        100% { background-position-x: -1200px; } /* Adjust based on SVG width */
+    }
+
+    .top-right {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 20;
+    }
+
+    .back-btn {
+      background: white;
+      color: #764ba2;
+      border: 2px solid #764ba2;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .back-btn:hover {
+        background-color: #764ba2;
+        color: white;
+    }
+
+    .middle-left {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 15px 25px;
+      border-radius: 12px;
+      z-index: 20;
+      text-align: center;
+    }
+
+    .middle-right {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 15px 20px;
+      border-radius: 12px;
+      text-align: center;
+      z-index: 20;
+    }
+
+    .main-box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 900px;
+      width: 90%;
+      z-index: 10;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      overflow-y: auto; /* لتجنب قص المحتوى إذا كان طويلاً */
+      max-height: 90vh; /* لتحديد أقصى ارتفاع للصندوق */
+    }
+
+    .search-bar {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    input, select {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+      font-size: 16px;
+      width: calc(50% - 12px); /* ضبط عرض حقول البحث والاختيار */
+      max-width: 300px;
+    }
+
+    ul#namesList {
+      list-style: none;
+      padding: 0;
+      max-height: 300px;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin: 0 auto; /* توسيط القائمة */
+    }
+
+    ul#namesList li {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      display: flex; /* لعرض الصورة والنص بجانب بعضهما */
+      align-items: center;
+      justify-content: flex-end; /* لمحاذاة العناصر إلى اليمين في RTL */
+    }
+
+    ul#namesList li:last-child {
+      border-bottom: none; /* إزالة الخط السفلي من العنصر الأخير */
+    }
+
+    ul#namesList li:hover {
+      background: #eee;
+    }
+    
+    /* CSS for player name in the list */
+    ul#namesList li strong {
+        font-size: 1.2em; /* حجم خط أكبر للأسماء */
+        color: #333;
+        flex-grow: 1; /* لجعل الاسم يأخذ المساحة المتبقية */
+        text-align: right; /* محاذاة النص لليمين في RTL */
+    }
+
+    .student-card {
+      margin-top: 30px;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08); /* ظل خفيف للكارت */
+    }
+
+    .student-card h2 {
+      text-align: center;
+      margin-bottom: 20px; /* زيادة المسافة تحت العنوان */
+      color: #333;
+    }
+
+    .detail-row {
+      display: flex;
+      padding: 8px 0; /* زيادة المساحة الرأسية للصفوف */
+      border-bottom: 1px dashed #eee; /* خط منقط بين الصفوف */
+      align-items: baseline; /* محاذاة النص في البداية */
+    }
+    .detail-row:last-child {
+        border-bottom: none; /* إزالة الخط السفلي من الصف الأخير */
+    }
+
+    .detail-row strong {
+      width: 220px; /* زيادة عرض الجزء الخاص بالوصف */
+      color: #555;
+      font-weight: 600; /* جعل النص أكثر سمكاً */
+      text-align: right; /* محاذاة لليمين */
+      padding-left: 10px; /* مسافة بين الوصف والقيمة */
+    }
+
+    .detail-row span {
+      flex: 1;
+      color: #222;
+      font-weight: 500;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .middle-left, .middle-right {
+            position: static;
+            transform: none;
+            width: auto;
+            margin: 10px auto;
+            text-align: center;
+        }
+        .top-right {
+            position: static;
+            margin: 10px auto;
+            text-align: center;
+        }
+        .main-box {
+            padding: 15px;
+            max-height: 85vh; /* ضبط الارتفاع على الشاشات الصغيرة */
+        }
+        input, select {
+            width: calc(100% - 10px); /* عرض كامل للحقول على الشاشات الصغيرة */
+            margin: 5px 0;
+        }
+        .detail-row {
+            flex-direction: column; /* عرض الصفوف عمودياً */
+            align-items: flex-end; /* محاذاة لليمين في وضع RTL */
+            padding: 10px 0;
+        }
+        .detail-row strong {
+            width: 100%;
+            text-align: right;
+            margin-bottom: 3px;
+        }
+        .detail-row span {
+            text-align: right;
+        }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="animated-background">
+    <div class="floating-orb orb-1"></div>
+    <div class="floating-orb orb-2"></div>
+    <div class="floating-orb orb-3"></div>
+    <div class="wave"></div>
+  </div>
+
+  <div class="top-right">
+    <button class="back-btn">الرجوع</button>
+  </div>
+
+  <div class="middle-left">تحت إشراف<br>إدارة الأكاديمية</div>
+  <div class="middle-right" id="datetime"></div>
+
+  <div class="main-box">
+    <div class="search-bar">
+      <input list="nameSuggestions" id="searchInput" placeholder="ابحث عن اسم..." autocomplete="off">
+      <datalist id="nameSuggestions"></datalist>
+      <select id="filterSelect">
+        <option value="name">الاسم</option>
+        <option value="gender">الجنس</option>
+        <option value="birth_date">تاريخ الميلاد</option>
+        <option value="address">مكان السكن</option>
+        <option value="height_cm">الطول</option>
+        <option value="weight_kg">الوزن</option>
+        <option value="player_belt">الحزام</option>
+        <option value="school_score">المعدل الدراسي</option>
+        <option value="training_time">موعد التمرين</option>
+      </select>
+    </div>
+
+    <ul id="namesList"></ul>
+
+    <div class="student-card" id="studentCard" style="display:none;">
+      <h2 id="studentName"></h2>
+      <div class="detail-row"><strong>الجنس:</strong><span id="gender"></span></div>
+      <div class="detail-row"><strong>تاريخ الميلاد:</strong><span id="birth_date"></span></div>
+      <div class="detail-row"><strong>مكان السكن:</strong><span id="address"></span></div>
+      <div class="detail-row"><strong>الطول:</strong><span id="height_cm"></span></div>
+      <div class="detail-row"><strong>الوزن:</strong><span id="weight_kg"></span></div>
+      <div class="detail-row"><strong>هاتف ولي الأمر:</strong><span id="parent_phone"></span></div>
+      <div class="detail-row"><strong>رقم هاتف ثانوي:</strong><span id="secondary_phone"></span></div>
+      <div class="detail-row"><strong>مشاكل صحية:</strong><span id="health_issue_desc"></span></div>
+      <div class="detail-row"><strong>اسم ولي الأمر:</strong><span id="parent_name"></span></div>
+      <div class="detail-row"><strong>القرابة:</strong><span id="relation"></span></div>
+      <div class="detail-row"><strong>طبيعة عمل ولي الأمر:</strong><span id="parent_job"></span></div>
+      <div class="detail-row"><strong>هل لديه أخ/أخت بالمركز؟</strong><span id="has_sibling"></span></div>
+      <div class="detail-row"><strong>المعدل الدراسي:</strong><span id="school_score"></span></div>
+      <div class="detail-row"><strong>المدرسة:</strong><span id="school_name"></span></div>
+      <!-- حقل تاريخ الاشتراك الجديد -->
+      <div class="detail-row"><strong>تاريخ الاشتراك:</strong><span id="subscription_date"></span></div>
+      <!-- حقل حزام اللاعب الجديد -->
+      <div class="detail-row"><strong>حزام اللاعب:</strong><span id="player_belt"></span></div>
+      <div class="detail-row"><strong>موعد التمرين:</strong><span id="training_time"></span></div>
+      <div class="detail-row"><strong>المواصلات:</strong><span id="uses_transport"></span></div>
+    </div>
+  </div>
+
+  
+
+<div style="height:64px"></div><div style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:rgba(9,12,20,.94);display:flex;align-items:center;gap:4px;padding:8px 12px;overflow-x:auto;font:12.5px/1.2 Arial,sans-serif;box-shadow:0 -6px 20px rgba(0,0,0,.25)"><span style="color:#94a3b8;padding:0 10px 0 4px;white-space:nowrap">ديمو · تصميم فقط</span><a href="index.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الرئيسية</a><a href="add_student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">إضافة لاعب</a><a href="student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">صفحة اللاعب</a><a href="edit_student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تعديل لاعب</a><a href="attendance.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تسجيل الغياب</a><a href="evaluation.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المستوى الشهري</a><a href="belt_tests.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">اختبارات الحزام</a><a href="championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">البطولات</a><a href="add_Championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">إضافة بطولة</a><a href="edit_Championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تعديل بطولة</a><a href="details.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">التفاصيل</a><a href="finance.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المصروفات</a><a href="payments_dashboard.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المدفوعات</a><a href="reports.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">التقارير</a><a href="groups.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المجموعات</a><a href="staff.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الإدارة</a><a href="archive.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الأرشيف</a><a href="login.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تسجيل الدخول</a></div>
+</body>
+</html>
