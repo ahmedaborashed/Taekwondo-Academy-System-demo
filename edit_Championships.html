@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تعديل بطولة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 20px;
+      color: white;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      width: 100%; /* Ensure it spans full width */
+      position: fixed; /* Keep it at the top */
+      top: 0;
+      left: 0;
+      z-index: 1000; /* Ensure it's above other content */
+      box-sizing: border-box; /* Include padding in width */
+    }
+
+    .back-btn {
+      background: white;
+      color: #764ba2;
+      border: 2px solid #764ba2;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: #764ba2;
+      color: white;
+    }
+
+    .container {
+      background: white;
+      color: black;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 700px; /* Increased max-width for more content */
+      width: 100%;
+      margin: 100px auto 30px auto; /* Add top margin to account for fixed header */
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      color: #2f3542;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      text-align: right;
+    }
+
+    select, input[type="text"], input[type="date"], input[type="number"] {
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      box-sizing: border-box;
+      text-align: right;
+    }
+
+    button {
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: opacity 0.3s ease;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    hr {
+      border: 0;
+      height: 1px;
+      background: #eee;
+      margin: 25px 0;
+    }
+
+    .player-section {
+      margin-top: 20px;
+      border: 1px solid #eee;
+      padding: 15px;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+      text-align: right;
+    }
+
+    .player-item {
+      display: flex;
+      flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+      justify-content: space-between;
+      align-items: center;
+      background: #e0e0e0;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .player-item span {
+      flex-basis: 100%; /* Player name takes full width on small screens */
+      text-align: right;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .player-item .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-grow: 1; /* Allows input group to take available space */
+      margin-right: 10px; /* Space between inputs and buttons */
+    }
+
+    .player-item .input-group input[type="text"],
+    .player-item .input-group input[type="number"],
+    .player-item .input-group select { /* Added select to styling */
+      width: calc(33% - 10px); /* Approx 3 inputs per row */
+      min-width: 120px; /* Minimum width for inputs */
+      margin-bottom: 0; /* Remove default margin-bottom */
+    }
+
+    .player-item .input-group label {
+      display: inline-block;
+      margin-bottom: 0;
+      font-weight: normal;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .player-item .checkbox-group { /* This group will now hold the select */
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .player-item .action-buttons {
+      display: flex;
+      gap: 5px;
+      margin-top: 10px; /* Space from inputs on small screens */
+      width: 100%; /* Take full width on small screens */
+      justify-content: flex-end; /* Align to right */
+    }
+
+    .player-item .remove-btn {
+      background: #e74c3c;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 0;
+    }
+
+    .player-item .remove-btn:hover {
+      background: #c0392b;
+    }
+
+    .message {
+      color: green;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .error-message {
+      color: red;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    /* Styles for adding new players to the championship */
+    .add-player-section {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px dashed #ccc;
+      border-radius: 10px;
+      background-color: #f0f0f0;
+      text-align: right;
+    }
+
+    .add-player-section input[type="text"] {
+      width: calc(100% - 100px); /* Adjust width for button */
+      display: inline-block;
+      vertical-align: middle;
+      margin-bottom: 0;
+    }
+
+    .add-player-section button {
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 5px;
+      padding: 10px 15px;
+      font-size: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .player-item span {
+        flex-basis: auto; /* Revert to auto width on larger screens */
+        margin-bottom: 0;
+      }
+      .player-item .input-group {
+        flex-wrap: nowrap; /* No wrap on larger screens */
+      }
+      .player-item .action-buttons {
+        width: auto; /* Auto width on larger screens */
+        margin-top: 0;
+      }
+    }
+  </style>
+  
+</head>
+<body>
+  <div class="header-bar">
+    <button class="back-btn">الرجوع</button>
+    <div id="datetime"></div>
+    <div>تحت اشراف<br>إدارة الأكاديمية<br></div>
+  </div>
+
+  <div class="container">
+    <label for="championship_select">اختر البطولة:</label>
+    <select id="championship_select">
+      <option value="">-- اختر بطولة --</option>
+    </select>
+
+    <hr>
+
+    <div id="championship_details">
+      <h3>تفاصيل البطولة</h3>
+      <input type="hidden" id="championship_id" name="championship_id">
+      <label for="championship_name">اسم البطولة:</label>
+      <input type="text" id="championship_name" name="name" placeholder="اسم البطولة" required><br>
+
+      <label for="championship_date">تاريخ البطولة:</label>
+      <input type="date" id="championship_date" name="date" required><br>
+
+      <hr>
+
+      <h3>اللاعبون المشاركون</h3>
+      <div class="player-section">
+        <div id="players_list">
+          </div>
+      </div>
+
+      <hr>
+
+      <div class="add-player-section">
+        <h3>إضافة لاعب جديد للبطولة</h3>
+        <input type="text" id="new_player_name" placeholder="اسم اللاعب الجديد" list="player_names_datalist">
+        <datalist id="player_names_datalist"></datalist>
+        <button type="button">➕ إضافة لاعب</button>
+        <div id="new_player_error_message" class="error-message"></div>
+      </div>
+
+      <hr>
+
+      <button type="button" id="save_button" style="display: none;">💾 حفظ التعديلات</button>
+    </div>
+  </div>
+<div style="height:64px"></div><div style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:rgba(9,12,20,.94);display:flex;align-items:center;gap:4px;padding:8px 12px;overflow-x:auto;font:12.5px/1.2 Arial,sans-serif;box-shadow:0 -6px 20px rgba(0,0,0,.25)"><span style="color:#94a3b8;padding:0 10px 0 4px;white-space:nowrap">ديمو · تصميم فقط</span><a href="index.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الرئيسية</a><a href="add_student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">إضافة لاعب</a><a href="student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">صفحة اللاعب</a><a href="edit_student.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تعديل لاعب</a><a href="attendance.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تسجيل الغياب</a><a href="evaluation.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المستوى الشهري</a><a href="belt_tests.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">اختبارات الحزام</a><a href="championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">البطولات</a><a href="add_Championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">إضافة بطولة</a><a href="edit_Championships.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تعديل بطولة</a><a href="details.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">التفاصيل</a><a href="finance.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المصروفات</a><a href="payments_dashboard.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المدفوعات</a><a href="reports.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">التقارير</a><a href="groups.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">المجموعات</a><a href="staff.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الإدارة</a><a href="archive.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">الأرشيف</a><a href="login.html" style="color:#c7d2ef;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap">تسجيل الدخول</a></div>
+</body>
+</html>
