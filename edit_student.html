@@ -127,51 +127,51 @@
     <div>تحت اشراف<br>إدارة الأكاديمية<br></div>
   </div>
 
-  <div class="form-container">
+  <div class="form-container"><div role="note" aria-label="Demo only" style="display:block;margin:12px auto;padding:8px 12px;max-width:100%;border-radius:8px;background:rgba(9,12,20,.88);color:#fff;text-align:center;font:600 14px/1.4 Arial,sans-serif">Demo only · design preview</div>
     <h2>تعديل بيانات لاعب</h2>
 
     <label for="studentName">اكتب اسم اللاعب:</label>
-    <input type="text" id="studentName" placeholder="اكتب اسم اللاعب" list="students">
+    <input type="text" id="studentName" placeholder="اكتب اسم اللاعب" list="students" disabled>
     <datalist id="students"></datalist>
 
-    <form id="editForm" style="display:none">
+    <form id="editForm" style="display:none" inert aria-disabled="true">
       <label>الاسم الكامل:</label>
-      <input type="text" name="name" id="name">
-      <input type="hidden" name="original_name" id="original_name">
+      <input type="text" name="name" id="name" disabled>
+      <input type="hidden" name="original_name" id="original_name" disabled>
 
       <label>النوع:</label>
-      <select name="gender" id="gender">
+      <select name="gender" id="gender" disabled>
         <option value="">اختر النوع</option>
         <option value="ذكر">ذكر</option>
         <option value="أنثى">أنثى</option>
       </select>
 
       <label>تاريخ الميلاد:</label>
-      <input type="date" name="birth_date" id="birth_date">
+      <input type="date" name="birth_date" id="birth_date" disabled>
       
       <label>العنوان:</label>
-      <input type="text" name="address" id="address">
+      <input type="text" name="address" id="address" disabled>
 
       <label>الطول:</label>
-      <input type="text" name="height_cm" id="height_cm">
+      <input type="text" name="height_cm" id="height_cm" disabled>
 
       <label>الوزن:</label>
-      <input type="text" name="weight_kg" id="weight_kg">
+      <input type="text" name="weight_kg" id="weight_kg" disabled>
 
       <label>رقم ولي الأمر:</label>
-      <input type="text" name="parent_phone" id="parent_phone">
+      <input type="text" name="parent_phone" id="parent_phone" disabled>
 
       <label>رقم بديل:</label>
-      <input type="text" name="secondary_phone" id="secondary_phone">
+      <input type="text" name="secondary_phone" id="secondary_phone" disabled>
 
       <label>مشاكل صحية:</label>
-      <textarea name="health_issue_desc" id="health_issue_desc"></textarea>
+      <textarea name="health_issue_desc" id="health_issue_desc" disabled></textarea>
 
       <label>اسم ولي الأمر:</label>
-      <input type="text" name="parent_name" id="parent_name">
+      <input type="text" name="parent_name" id="parent_name" disabled>
 
       <label>صلة القرابة:</label>
-      <select name="relation" id="relation">
+      <select name="relation" id="relation" disabled>
           <option value="">اختر صلة القرابة</option>
           <option value="أب">أب</option>
           <option value="أم">أم</option>
@@ -180,27 +180,27 @@
       </select>
 
       <label>وظيفة ولي الأمر:</label>
-      <input type="text" name="parent_job" id="parent_job">
+      <input type="text" name="parent_job" id="parent_job" disabled>
 
       <label>هل لديه إخوة بالمركز:</label>
-      <select name="has_sibling" id="has_sibling">
+      <select name="has_sibling" id="has_sibling" disabled>
         <option value="0">لا</option>
         <option value="1">نعم</option>
       </select>
 
       <label>معدل اللاعب الدراسي:</label>
-      <input type="text" name="school_score" id="school_score">
+      <input type="text" name="school_score" id="school_score" disabled>
 
       <label>اسم المدرسة:</label>
-      <input type="text" name="school_name" id="school_name">
+      <input type="text" name="school_name" id="school_name" disabled>
 
       <!-- حقل تاريخ الاشتراك الجديد -->
       <label>تاريخ الاشتراك:</label>
-      <input type="date" name="subscription_date" id="subscription_date">
+      <input type="date" name="subscription_date" id="subscription_date" disabled>
 
       <!-- حقل حزام اللاعب الجديد مع الخيارات المحدثة -->
       <label>حزام اللاعب:</label>
-      <select name="player_belt" id="player_belt">
+      <select name="player_belt" id="player_belt" disabled>
         <option value="أبيض">أبيض</option>
         <option value="أبيض بحافة صفراء">أبيض بحافة صفراء</option>
         <option value="أصفر">أصفر</option>
@@ -223,7 +223,7 @@
       </select>
 
       <label>موعد التمرين:</label>
-      <select name="training_days" id="training_days">
+      <select name="training_days" id="training_days" disabled>
         <option value="">اختر المجموعة/موعد التمرين</option>
         
           <option value="—">—</option>
@@ -231,12 +231,12 @@
       </select>
 
       <label>هل يستخدم المواصلات:</label>
-      <select name="uses_transport" id="uses_transport">
+      <select name="uses_transport" id="uses_transport" disabled>
         <option value="0">لا</option>
         <option value="1">نعم</option>
       </select>
 
-      <button type="submit" class="save-btn">حفظ التعديلات</button>
+      <button class="save-btn" type="button" disabled aria-disabled="true">Demo only</button>
     </form>
   </div>
 
